@@ -25,9 +25,6 @@ M.treesitter = {
 		"gosum",
 		"rego",
 	},
-	indent = {
-		enable = true,
-	},
 }
 
 -- git support in nvimtree
@@ -37,7 +34,7 @@ M.nvimtree = {
 	},
 
 	renderer = {
-		highlight_git = true,
+		highlight_git = "name",
 		icons = {
 			show = {
 				git = true,

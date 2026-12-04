@@ -79,6 +79,7 @@ M.mason = {
 
 		-- json
 		"jsonlint",
+		"jq",
 
 		-- treesitter
 		"tree-sitter-cli",

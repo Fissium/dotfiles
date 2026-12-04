@@ -8,9 +8,10 @@ M.linters_by_ft = {
 	-- terraform/opentofu
 	tf = { "tflint", "tofu" },
 	terraform = { "tflint", "tofu" },
+	opentofu = { "tofu" },
 	["terraform-vars"] = { "tflint" },
 	-- ansible
-	ansible = { "ansible_lint" },
+	["yaml.ansible"] = { "yamllint", "ansible_lint" },
 	-- json
 	json = { "jsonlint" },
 	-- rego

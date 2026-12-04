@@ -8,8 +8,6 @@ options.formatters_by_ft = {
 	python = { "ruff_organize_imports", "ruff_format" },
 	-- yaml
 	yaml = { "yamlfmt" },
-	-- ansible
-	ansible = { "yamlfmt" },
 	-- shell
 	sh = { "shfmt" },
 	-- json
@@ -17,6 +15,7 @@ options.formatters_by_ft = {
 	-- terraform/opentofu
 	tf = { "tofu_fmt" },
 	terraform = { "tofu_fmt" },
+	opentofu = { "tofu_fmt" },
 	["terraform-vars"] = { "tofu_fmt" },
 	-- go
 	go = { "goimports", "golines", "gofumpt" },
@@ -30,9 +29,6 @@ options.formatters_by_ft = {
 	rego = { "opa_fmt" },
 	-- make
 	make = { "bake" },
-	-- general
-	["*"] = { "trim_whitespace" },
-	["_"] = { lsp_format = "fallback" },
 }
 
 options.default_format_opts = {

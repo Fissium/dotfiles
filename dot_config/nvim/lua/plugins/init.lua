@@ -1,5 +1,4 @@
 local overrides = require("configs.overrides")
-local nvim_lint_opts = require("configs.nvim-lint")
 
 local plugins = {
 
@@ -12,7 +11,6 @@ local plugins = {
 				per_filetype = {
 					markdown = { inherit_defaults = true },
 				},
-				default = { "lsp", "snippets", "buffer", "path" },
 			},
 		},
 	},
@@ -59,6 +57,11 @@ local plugins = {
 
 	{
 		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
+		build = ":TSUpdate",
+		cmd = function()
+			return { "TSInstall", "TSInstallFromGrammar", "TSUpdate", "TSUninstall", "TSLog" }
+		end,
 		opts = overrides.treesitter,
 	},
 
@@ -79,7 +82,7 @@ local plugins = {
 	-- Formatter
 	{
 		"stevearc/conform.nvim",
-		event = "BufWritePre",
+		cmd = "ConformInfo",
 		opts = require("configs.conform"),
 	},
 
@@ -89,14 +92,26 @@ local plugins = {
 		event = { "BufReadPost", "BufNewFile", "BufWritePost" },
 		config = function()
 			local lint = require("lint")
-			lint.linters_by_ft = nvim_lint_opts.linters_by_ft
-			vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
+			lint.linters_by_ft = require("configs.nvim-lint").linters_by_ft
+			vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile", "BufWritePost", "InsertLeave" }, {
 				group = vim.api.nvim_create_augroup("UserLint", { clear = true }),
-				callback = function()
-					lint.try_lint()
+				callback = function(args)
+					-- The first BufReadPost can precede filetype detection.
+					vim.schedule(function()
+						local buf = args.buf
+						if not vim.api.nvim_buf_is_loaded(buf) or vim.bo[buf].buftype ~= "" or vim.bo[buf].filetype == "" then
+							return
+						end
+						vim.api.nvim_buf_call(buf, function()
+							if args.event == "InsertLeave" or args.event == "BufNewFile" then
+								lint.try_lint(nil, { filter = "stdin" })
+							else
+								lint.try_lint()
+							end
+						end)
+					end)
 				end,
 			})
-			lint.try_lint()
 		end,
 	},
 
@@ -127,7 +142,14 @@ local plugins = {
 					case_mode = "smart_case",
 				},
 			})
-			table.insert(opts.extensions_list, "fzf")
+		end,
+		config = function(_, opts)
+			local telescope = require("telescope")
+			telescope.setup(opts)
+			local ok, err = pcall(telescope.load_extension, "fzf")
+			if not ok then
+				vim.notify("Telescope fzf failed to load: " .. tostring(err), vim.log.levels.WARN)
+			end
 		end,
 
 		dependencies = {

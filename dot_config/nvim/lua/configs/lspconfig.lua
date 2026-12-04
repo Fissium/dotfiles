@@ -10,6 +10,7 @@ local servers = {
 			"yaml",
 			"yaml.ansible",
 			"yaml.gitlab",
+			"yaml.helm-values",
 			"yaml.docker-compose",
 		},
 		settings = {
@@ -58,6 +59,8 @@ local servers = {
 		},
 	},
 	gopls = {
+		-- Keep gopls semantic tokens enabled despite NvChad's default on_init.
+		on_init = function() end,
 		settings = {
 			gopls = {
 				gofumpt = true,
