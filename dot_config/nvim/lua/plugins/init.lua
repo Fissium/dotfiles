@@ -135,13 +135,6 @@ local plugins = {
 		},
 	},
 
-	-- Diffview
-	{
-		"esmuellert/codediff.nvim",
-		cmd = "CodeDiff",
-		dependencies = { "MunifTanjim/nui.nvim" },
-	},
-
 	-- Todo
 	{
 		"folke/todo-comments.nvim",
