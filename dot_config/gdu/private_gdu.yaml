@@ -16,7 +16,7 @@ show-relative-size: false
 show-item-count: false
 show-mtime: false
 no-color: false
-no-mouse: false
+mouse: false
 non-interactive: false
 no-progress: false
 no-unicode: false
@@ -25,9 +25,6 @@ no-hidden: false
 no-delete: false
 follow-symlinks: false
 profiling: false
-const-gc: false
-use-storage: false
-storage-path: /tmp/badger
 read-from-storage: false
 summarize: false
 use-si-prefix: false
