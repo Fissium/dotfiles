@@ -1,0 +1,18 @@
+{
+  "enabledManagers": [
+    "custom.regex"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^dot_config/nvim/lua/custom/mason_registry/(ryl|droast)\\.lua$/"
+      ],
+      "matchStrings": [
+        "id\\s*=\\s*\"pkg:github/(?<depName>owenlamont/ryl|immanuwell/dockerfile-roast)@(?<currentValue>[^\"\\s]+)\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver-coerced"
+    }
+  ]
+}
