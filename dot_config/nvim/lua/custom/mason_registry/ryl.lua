@@ -6,7 +6,7 @@ return {
 	languages = { "YAML" },
 	categories = { "Linter", "Formatter", "LSP" },
 	source = {
-		id = "pkg:github/owenlamont/ryl@v0.30.0",
+		id = "pkg:github/owenlamont/ryl@v0.29.0",
 		asset = {
 			{ target = "darwin_arm64", file = "ryl-aarch64-apple-darwin.tar.gz" },
 			{ target = "linux_arm64", file = "ryl-aarch64-unknown-linux-musl.tar.gz" },
