@@ -46,10 +46,10 @@ M.mason = {
 
 		-- yaml stuff
 		"yaml-language-server",
-		-- "ryl",
+		"ryl",
 
 		-- docker stuff
-		"hadolint",
+		"droast",
 		"docker-language-server",
 
 		-- markdown

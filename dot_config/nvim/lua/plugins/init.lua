@@ -47,6 +47,16 @@ local plugins = {
 		end,
 	},
 
+	{
+		"mason-org/mason.nvim",
+		opts = {
+			registries = {
+				"lua:custom.mason_registry",
+				"github:mason-org/mason-registry",
+			},
+		},
+	},
+
 	-- LspConfig
 	{
 		"neovim/nvim-lspconfig",
@@ -92,6 +102,10 @@ local plugins = {
 		event = { "BufReadPost", "BufNewFile", "BufWritePost" },
 		config = function()
 			local lint = require("lint")
+			vim.list_extend(lint.linters.droast.args, {
+				"--config",
+				vim.fn.expand("~/.config/droast/droast.toml"),
+			})
 			lint.linters_by_ft = require("configs.nvim-lint").linters_by_ft
 			vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile", "BufWritePost", "InsertLeave" }, {
 				group = vim.api.nvim_create_augroup("UserLint", { clear = true }),
@@ -99,7 +113,11 @@ local plugins = {
 					-- The first BufReadPost can precede filetype detection.
 					vim.schedule(function()
 						local buf = args.buf
-						if not vim.api.nvim_buf_is_loaded(buf) or vim.bo[buf].buftype ~= "" or vim.bo[buf].filetype == "" then
+						if
+							not vim.api.nvim_buf_is_loaded(buf)
+							or vim.bo[buf].buftype ~= ""
+							or vim.bo[buf].filetype == ""
+						then
 							return
 						end
 						vim.api.nvim_buf_call(buf, function()

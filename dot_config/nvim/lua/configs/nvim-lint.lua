@@ -2,7 +2,7 @@ local M = {}
 
 M.linters_by_ft = {
 	-- docker
-	dockerfile = { "hadolint" },
+	dockerfile = { "droast" },
 	-- terraform/opentofu
 	tf = { "tflint", "tofu" },
 	terraform = { "tflint", "tofu" },
