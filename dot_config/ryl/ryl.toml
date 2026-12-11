@@ -1,0 +1,74 @@
+indent-width = 2
+
+[files]
+yaml = [
+  "*.yaml",
+  "*.yml",
+  ".yamllint",
+]
+
+[lint.rules]
+brackets = "enable"
+colons = "enable"
+commas = "enable"
+comments-indentation = "disable"
+document-end = "disable"
+empty-lines = "enable"
+float-values = "disable"
+hyphens = "enable"
+indentation = "enable"
+key-ordering = "disable"
+new-line-at-end-of-file = "enable"
+new-lines = "enable"
+quoted-strings = "disable"
+trailing-spaces = "enable"
+
+[lint.rules.anchors]
+forbid-duplicated-anchors = true
+
+[lint.rules.braces]
+max-spaces-inside = 1
+
+[lint.rules.comments]
+level = "warning"
+min-spaces-from-content = 1
+
+[lint.rules.document-start]
+level = "warning"
+
+[lint.rules.empty-values]
+level = "warning"
+
+[lint.rules.key-duplicates]
+check-canonical = true
+
+[lint.rules.line-length]
+level = "warning"
+max = 120
+
+[lint.rules.octal-values]
+forbid-explicit-octal = true
+forbid-implicit-octal = true
+
+[lint.rules.truthy]
+level = "warning"
+
+[format]
+brace-spacing = false
+comment-spacing = 2
+comment-starting-space = "add"
+dash-on-own-line = false
+document-end = "preserve"
+document-start = "add"
+indent-sequences = true
+keep-quotes = true
+line-ending = "native"
+mapping-expand = "never"
+mapping-style = "preserve"
+max-blank-lines = 1
+preview = false
+property-order = "anchor-first"
+prose-wrap = "preserve"
+quote-style = "preserve"
+sequence-expand = "never"
+sequence-style = "block"

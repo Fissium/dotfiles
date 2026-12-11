@@ -7,7 +7,7 @@ options.formatters_by_ft = {
 	-- python
 	python = { "ruff_organize_imports", "ruff_format" },
 	-- yaml
-	yaml = { "yamlfmt" },
+	yaml = { lsp_format = "fallback", name = "ryl" },
 	-- shell
 	sh = { "shfmt" },
 	-- json

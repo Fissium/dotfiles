@@ -5,6 +5,17 @@ local servers = {
 	tombi = {},
 	bashls = {},
 	regal = {},
+	ryl = {
+		cmd = { "ryl", "server" },
+		filetypes = {
+			"yaml",
+			"yaml.ansible",
+			"yaml.gitlab",
+			"yaml.helm-values",
+			"yaml.docker-compose",
+		},
+		root_markers = { ".ryl.toml", "ryl.toml", ".yamllint", ".git" },
+	},
 	yamlls = {
 		filetypes = {
 			"yaml",

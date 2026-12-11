@@ -46,8 +46,7 @@ M.mason = {
 
 		-- yaml stuff
 		"yaml-language-server",
-		"yamlfmt",
-		"yamllint",
+		-- "ryl",
 
 		-- docker stuff
 		"hadolint",
