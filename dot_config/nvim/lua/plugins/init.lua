@@ -47,16 +47,6 @@ local plugins = {
 		end,
 	},
 
-	{
-		"mason-org/mason.nvim",
-		opts = {
-			registries = {
-				"lua:custom.mason_registry",
-				"github:mason-org/mason-registry",
-			},
-		},
-	},
-
 	-- LspConfig
 	{
 		"neovim/nvim-lspconfig",
@@ -102,9 +92,10 @@ local plugins = {
 		event = { "BufReadPost", "BufNewFile", "BufWritePost" },
 		config = function()
 			local lint = require("lint")
+			local config_home = vim.env.XDG_CONFIG_HOME or vim.fn.expand("~/.config")
 			vim.list_extend(lint.linters.droast.args, {
 				"--config",
-				vim.fn.expand("~/.config/droast/droast.toml"),
+				config_home .. "/droast/droast.toml",
 			})
 			lint.linters_by_ft = require("configs.nvim-lint").linters_by_ft
 			vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile", "BufWritePost", "InsertLeave" }, {

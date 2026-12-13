@@ -1,0 +1,12 @@
+preset = "production"
+fail-on = "error"
+report-unused-suppressions = true
+
+[severity-overrides]
+DF001 = "error" # Untagged images and the latest tag
+DF020 = "error" # Missing runtime user
+DF021 = "error" # Remote script piped into a shell
+DF034 = "error" # World-writable permissions
+
+[shellcheck]
+mode = "auto"
