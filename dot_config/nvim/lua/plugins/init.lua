@@ -92,6 +92,13 @@ local plugins = {
 		event = { "BufReadPost", "BufNewFile", "BufWritePost" },
 		config = function()
 			local lint = require("lint")
+			lint.linters.astl = {
+				cmd = "astl",
+				args = { "-f", "sarif" },
+				append_fname = true,
+				ignore_exitcode = true,
+				parser = require("lint.parser").for_sarif(),
+			}
 			local config_home = vim.env.XDG_CONFIG_HOME or vim.fn.expand("~/.config")
 			vim.list_extend(lint.linters.droast.args, {
 				"--config",
